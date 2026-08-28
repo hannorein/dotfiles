@@ -39,6 +39,7 @@ filetype plugin on
 syntax enable
 syntax on
 set smartindent
+set cinoptions+=+0 
 set number
 set ruler
 set hlsearch
@@ -137,3 +138,25 @@ imap <ScrollWheelDown> <C-X><C-E>
 
 " Avoid coursur at bottom or top
 set scrolloff=4
+
+
+" Set highlight color
+highlight MkInfoBg guibg=#AED0AD ctermbg=195
+
+augroup MkInfoHighlight
+  autocmd!
+  autocmd FileType tex syntax region mkInfoBlock 
+        \ start="\\begin{mkinfo}" 
+        \ end="\\end{mkinfo}" 
+        \ keepend 
+        \ containedin=ALLBUT,texComment 
+        \ contains=TOP
+  autocmd FileType tex highlight link mkInfoBlock MkInfoBg
+augroup END
+
+
+" PERSISTENT UNDO
+set undofile                " Save undos after file closes
+set undodir=$HOME/.vim/undo " where to save undo histories
+set undolevels=1000         " How many undos
+set undoreload=10000        " number of lines to save for undo
