@@ -60,7 +60,7 @@ plugins=(gitfast brew)
 
 # User configuration
 
-export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/X11/bin:/opt/X11/bin"
+export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/X11/bin:/opt/X11/bin:/usr/pkg/bin"
 export PATH="$HOME/localinstalls/bin":$PATH
 export PATH="/Library/TeX/texbin/":$PATH
 if [[ "$OSTYPE" == "darwin"* ]]; then
